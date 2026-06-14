@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INTERVAL LAB</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0E0E1A;--surface:#1A1A2E;--surface2:#252540;--surface3:#2E2E4A;
+  --accent:#00D4FF;--accent2:#FF6B35;--green:#4ADE80;--purple:#A78BFA;
+  --text:#E8EDF2;--muted:#8A9BAE;--border:rgba(0,212,255,0.15);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;min-height:100vh}
+
+/* NAV */
+.top-nav{position:sticky;top:0;z-index:200;background:rgba(14,14,26,0.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 1.2rem;height:56px;gap:0}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--accent);letter-spacing:2px;margin-right:1.2rem;white-space:nowrap}
+.main-tabs{display:flex;flex:1;overflow-x:auto;scrollbar-width:none}
+.main-tabs::-webkit-scrollbar{display:none}
+.main-tab{display:flex;align-items:center;gap:.35rem;padding:0 .9rem;height:56px;border:none;background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:.82rem;font-weight:500;cursor:pointer;transition:color .2s;white-space:nowrap;border-bottom:2px solid transparent}
+.main-tab:hover{color:var(--text)}
+.main-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* PAGES */
+.page{display:none;min-height:calc(100vh - 56px)}
+.page.active{display:block}
+.page-inner{max-width:1100px;margin:0 auto;padding:2.5rem 1.5rem 5rem}
+.page-eyebrow{font-size:.68rem;letter-spacing:4px;color:var(--accent);text-transform:uppercase;font-weight:600;margin-bottom:.5rem}
+.page-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3rem);line-height:1;letter-spacing:1px}
+.page-desc{color:var(--muted);margin-top:.5rem;max-width:540px;font-size:.88rem}
+.page-header{margin-bottom:2rem}
+
+/* SEARCH */
+.hero{text-align:center;padding:3.5rem 1.5rem 1.5rem;background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(0,212,255,.07) 0%,transparent 70%)}
+.hero-eyebrow{font-size:.68rem;letter-spacing:4px;color:var(--accent);text-transform:uppercase;font-weight:600;margin-bottom:.8rem}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,8vw,6rem);line-height:.95;letter-spacing:2px;margin-bottom:.8rem}
+.hero h1 span{color:var(--accent)}
+.hero-sub{font-size:.95rem;color:var(--muted);max-width:480px;margin:0 auto;font-weight:300}
+.search-wrap{max-width:660px;margin:2rem auto 0;padding:0 1.2rem}
+.search-box{display:flex;align-items:center;gap:.7rem;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:.65rem 1rem;transition:border-color .2s}
+.search-box:focus-within{border-color:var(--accent)}
+.search-input{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-family:'Inter',sans-serif;font-size:.95rem}
+.search-input::placeholder{color:var(--muted)}
+.search-clear{background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:.95rem;padding:.1rem .3rem;border-radius:4px;transition:color .15s}
+.search-clear:hover{color:var(--accent)}
+.filter-row{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.8rem}
+.filter-pill{padding:.28rem .85rem;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:.75rem;font-weight:500;cursor:pointer;transition:all .15s}
+.filter-pill:hover{border-color:var(--accent);color:var(--accent)}
+.filter-pill.active{background:var(--accent);border-color:var(--accent);color:#0E0E1A;font-weight:700}
+.search-results{max-width:900px;margin:1.5rem auto;padding:0 1.2rem 4rem}
+.results-count{font-size:.78rem;color:var(--muted);margin-bottom:1rem}
+.no-results{text-align:center;padding:3rem 1rem;color:var(--muted)}
+
+/* EXERCISE CARDS */
+.exercise-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.1rem}
+.exercise-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s}
+.exercise-card:hover{transform:translateY(-2px);border-color:rgba(0,212,255,.4)}
+.card-header{padding:1.1rem 1.3rem .85rem;border-bottom:1px solid var(--border)}
+.card-muscle{font-size:.6rem;letter-spacing:3px;color:var(--accent);text-transform:uppercase;font-weight:600;margin-bottom:.25rem}
+.card-muscle.orange{color:var(--accent2)}
+.card-muscle.green{color:var(--green)}
+.card-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:1px}
+.card-tags{display:flex;gap:.35rem;margin-top:.45rem;flex-wrap:wrap}
+.tag{font-size:.62rem;padding:.12rem .5rem;border-radius:4px;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.tag-hyp{background:rgba(0,212,255,.1);color:var(--accent)}
+.tag-end{background:rgba(255,107,53,.1);color:var(--accent2)}
+.tag-str{background:rgba(74,222,128,.1);color:var(--green)}
+.card-body{padding:.95rem 1.3rem}
+.interval-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:.65rem}
+.interval-label{font-size:.75rem;color:var(--muted);font-weight:500}
+.interval-value{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;color:var(--accent);letter-spacing:1px}
+.interval-value.orange{color:var(--accent2)}
+.interval-value.green{color:var(--green)}
+.bar-bg{width:100%;height:3px;background:var(--surface2);border-radius:2px;margin-bottom:.8rem;overflow:hidden}
+.bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),rgba(0,212,255,.3))}
+.bar-fill.orange{background:linear-gradient(90deg,var(--accent2),rgba(255,107,53,.3))}
+.bar-fill.green{background:linear-gradient(90deg,var(--green),rgba(74,222,128,.3))}
+.evidence-tag{display:inline-flex;align-items:center;gap:.3rem;font-size:.65rem;color:var(--muted);background:var(--surface2);border-radius:4px;padding:.2rem .45rem;margin-top:.5rem}
+.ev-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.card-btn-row{display:flex;gap:.45rem;margin-top:.8rem}
+.card-btn{flex:1;padding:.42rem;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:.72rem;font-weight:500;cursor:pointer;transition:all .15s;text-align:center}
+.card-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,212,255,.04)}
+.card-btn.log{border-color:rgba(74,222,128,.3);color:var(--green)}
+.card-btn.log:hover{background:rgba(74,222,128,.06)}
+
+/* MUSCLE MAP */
+.muscle-map-wrap{display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap;margin-top:1.2rem}
+.muscle-map-svg-box{flex-shrink:0}
+.muscle-map-svg-box svg{width:160px;height:260px}
+.muscle-map-legend{flex:1;min-width:160px}
+.legend-title{font-size:.68rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:.6rem}
+.legend-item{display:flex;align-items:center;gap:.5rem;font-size:.8rem;margin-bottom:.35rem}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+/* SUB TABS */
+.sub-tab-bar{display:flex;gap:.35rem;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.3rem;margin-bottom:1.8rem;width:fit-content}
+.sub-tab{padding:.45rem 1.1rem;border:none;border-radius:7px;background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:.8rem;font-weight:500;cursor:pointer;transition:all .2s}
+.sub-tab.active{background:var(--accent);color:#0E0E1A;font-weight:700}
+.sub-panel{display:none}
+.sub-panel.active{display:block}
+.alert-box{background:rgba(0,212,255,.04);border:1px solid rgba(0,212,255,.18);border-radius:10px;padding:.95rem 1.3rem;margin-bottom:1.8rem;font-size:.83rem;color:var(--muted);line-height:1.7}
+.alert-box strong{color:var(--accent)}
+
+/* TIMER */
+.timer-layout{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;align-items:start}
+.timer-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.8rem;text-align:center}
+.timer-lbl{font-size:.68rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:.4rem}
+.timer-display{font-family:'Bebas Neue',sans-serif;font-size:5.5rem;line-height:1;letter-spacing:4px;color:var(--accent);margin:.65rem 0;transition:color .3s}
+.timer-display.running{color:var(--green)}
+.timer-display.done{color:var(--accent2)}
+.preset-row{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center;margin-bottom:1.1rem}
+.preset-btn{padding:.32rem .75rem;border:1px solid var(--border);border-radius:6px;background:var(--surface2);color:var(--muted);font-family:'Inter',sans-serif;font-size:.75rem;font-weight:500;cursor:pointer;transition:all .15s}
+.preset-btn:hover,.preset-btn.sel{border-color:var(--accent);color:var(--accent);background:rgba(0,212,255,.06)}
+.timer-btn-row{display:flex;gap:.65rem;justify-content:center}
+.btn{padding:.65rem 1.6rem;border-radius:8px;border:none;font-family:'Inter',sans-serif;font-weight:700;font-size:.85rem;cursor:pointer;transition:all .2s;letter-spacing:.4px}
+.btn-primary{background:var(--accent);color:#0E0E1A}
+.btn-primary:hover{background:#33DCFF}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.custom-row{display:flex;gap:.45rem;align-items:center;justify-content:center;margin-bottom:.9rem}
+.custom-row input{width:62px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'Bebas Neue',sans-serif;font-size:1.3rem;text-align:center;padding:.28rem;outline:none}
+.custom-row input:focus{border-color:var(--accent)}
+.custom-row span{color:var(--muted);font-size:.82rem}
+.btn-set{padding:.38rem .85rem;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-family:'Inter',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .15s}
+.btn-set:hover{background:var(--accent);color:#0E0E1A}
+.sets-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.8rem}
+.sets-title{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:1px;margin-bottom:1.2rem}
+.sets-num{font-family:'Bebas Neue',sans-serif;font-size:4.5rem;color:var(--accent);line-height:1;text-align:center}
+.sets-sub{font-size:.7rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;text-align:center}
+.sets-btns{display:flex;gap:.65rem;justify-content:center;margin-top:1.1rem}
+.sets-btn{width:46px;height:46px;border-radius:50%;border:none;font-size:1.3rem;font-weight:700;cursor:pointer;transition:all .15s}
+.sets-minus{background:var(--surface2);color:var(--muted)}
+.sets-minus:hover{background:rgba(255,107,53,.15);color:var(--accent2)}
+.sets-plus{background:var(--accent);color:#0E0E1A}
+.sets-plus:hover{background:#33DCFF}
+.sets-log{margin-top:1rem;max-height:130px;overflow-y:auto}
+.log-item{font-size:.75rem;color:var(--muted);border-bottom:1px solid rgba(255,255,255,.05);padding:.3rem 0}
+.log-item span{color:var(--accent);font-weight:600}
+.timer-guide{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.9rem;margin-top:1.8rem}
+
+/* RECOVERY */
+.recovery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.1rem}
+.rec-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.4rem;transition:border-color .2s}
+.rec-card:hover{border-color:rgba(0,212,255,.35)}
+.rec-icon{font-size:1.6rem;margin-bottom:.5rem}
+.rec-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:1px;margin-bottom:.35rem}
+.rec-body{font-size:.8rem;color:var(--muted);line-height:1.7}
+.rec-body strong{color:var(--text)}
+
+/* REFERENCES */
+.ref-list{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.8rem}
+.ref-item{padding:.65rem 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.8rem;color:var(--muted);line-height:1.6}
+.ref-item:last-child{border-bottom:none}
+.ref-num{color:var(--accent);font-weight:700;margin-right:.35rem;font-size:.72rem}
+
+/* ════════════════════════════════
+   CALENDAR PAGE
+════════════════════════════════ */
+.cal-page-layout{display:grid;grid-template-columns:320px 1fr;gap:1.8rem;align-items:start}
+@media(max-width:820px){.cal-page-layout{grid-template-columns:1fr}}
+
+/* Stats */
+.stats-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-bottom:1.8rem}
+.stat-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.1rem;text-align:center}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--accent);line-height:1}
+.stat-label{font-size:.68rem;color:var(--muted);margin-top:.2rem;letter-spacing:.8px}
+
+/* Calendar widget */
+.calendar-widget{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.3rem;border-bottom:1px solid var(--border)}
+.cal-month-label{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:1px}
+.cal-nav-btn{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:6px;width:30px;height:30px;cursor:pointer;font-size:.95rem;transition:all .15s}
+.cal-nav-btn:hover{border-color:var(--accent);color:var(--accent)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:.9rem}
+.cal-dow{text-align:center;font-size:.62rem;color:var(--muted);font-weight:600;letter-spacing:1px;padding-bottom:5px;text-transform:uppercase}
+.cal-day{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:7px;cursor:pointer;position:relative;transition:background .15s;font-size:.82rem;font-weight:500;color:var(--muted)}
+.cal-day:hover{background:var(--surface2);color:var(--text)}
+.cal-day.today{color:var(--accent);font-weight:700}
+.cal-day.today::after{content:'';position:absolute;bottom:3px;width:3px;height:3px;border-radius:50%;background:var(--accent)}
+.cal-day.has-log{color:var(--text)}
+.cal-day.has-log .cal-dot{display:block}
+.cal-dot{display:none;width:5px;height:5px;border-radius:50%;background:var(--green);position:absolute;bottom:3px}
+.cal-day.selected{background:var(--accent)!important;color:#0E0E1A!important;font-weight:700}
+.cal-day.selected .cal-dot{background:#0E0E1A}
+.cal-day.other-month{opacity:.28}
+
+/* Step Flow Panel */
+.flow-panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.6rem;min-height:420px}
+.flow-date-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:1px;color:var(--accent);margin-bottom:1.2rem}
+
+/* Step indicator */
+.step-indicator{display:flex;gap:.4rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.step-dot{display:flex;align-items:center;gap:.3rem;font-size:.72rem;color:var(--muted);font-weight:500}
+.step-dot .dot{width:22px;height:22px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700}
+.step-dot.active .dot{background:var(--accent);color:#0E0E1A;border-color:var(--accent)}
+.step-dot.done .dot{background:var(--green);color:#0E0E1A;border-color:var(--green)}
+.step-dot.active{color:var(--accent)}
+.step-dot.done{color:var(--green)}
+.step-arrow{color:var(--surface3);font-size:.7rem;align-self:center}
+
+/* Step content */
+.step-content{animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.step-label{font-size:.72rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:.9rem}
+
+/* Part selector */
+.part-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.part-btn{padding:.9rem .5rem;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);font-family:'Inter',sans-serif;font-size:.8rem;font-weight:500;cursor:pointer;transition:all .15s;text-align:center;line-height:1.4}
+.part-btn .part-icon{font-size:1.5rem;display:block;margin-bottom:.25rem}
+.part-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,212,255,.05)}
+.part-btn.active{border-color:var(--accent);background:rgba(0,212,255,.1);color:var(--accent);font-weight:600}
+
+/* Exercise selector */
+.ex-list{display:flex;flex-direction:column;gap:.45rem;max-height:280px;overflow-y:auto;padding-right:.3rem}
+.ex-item{padding:.7rem 1rem;border-radius:9px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);font-family:'Inter',sans-serif;font-size:.85rem;font-weight:500;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:space-between}
+.ex-item:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,212,255,.05)}
+.ex-item.active{border-color:var(--accent);background:rgba(0,212,255,.1);color:var(--accent);font-weight:600}
+.ex-item-interval{font-size:.7rem;opacity:.7}
+
+/* Muscle map inline */
+.inline-muscle-map{background:var(--surface2);border-radius:10px;padding:1rem;margin-top:.9rem}
+.inline-muscle-map-inner{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+.inline-muscle-map svg{width:100px;height:170px;flex-shrink:0}
+.inline-muscle-info{flex:1;min-width:120px}
+.muscle-info-name{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:1px;margin-bottom:.4rem}
+.muscle-info-list{list-style:none;padding:0}
+.muscle-info-list li{font-size:.78rem;color:var(--muted);padding:.15rem 0;display:flex;align-items:center;gap:.4rem}
+.muscle-info-list li::before{content:'▸';color:var(--accent);font-size:.7rem}
+.muscle-info-primary li.primary{color:var(--accent);font-weight:600}
+.muscle-info-primary li.primary::before{color:var(--accent)}
+
+/* Weight input */
+.weight-input-wrap{display:flex;align-items:center;gap:.7rem;margin-bottom:.9rem}
+.weight-input{background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Bebas Neue',sans-serif;font-size:2.5rem;text-align:center;padding:.5rem;outline:none;width:140px;transition:border-color .2s}
+.weight-input:focus{border-color:var(--accent)}
+.weight-unit{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--muted)}
+.weight-presets{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.9rem}
+.weight-preset{padding:.28rem .7rem;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);font-size:.75rem;font-weight:500;cursor:pointer;transition:all .15s}
+.weight-preset:hover{border-color:var(--accent);color:var(--accent)}
+.reps-row{display:flex;align-items:center;gap:.7rem;margin-bottom:1.2rem}
+.reps-input{background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Bebas Neue',sans-serif;font-size:1.6rem;text-align:center;padding:.4rem;outline:none;width:90px;transition:border-color .2s}
+.reps-input:focus{border-color:var(--accent)}
+.reps-label{font-size:.82rem;color:var(--muted)}
+
+/* Flow Timer */
+.flow-timer-display{font-family:'Bebas Neue',sans-serif;font-size:5rem;line-height:1;letter-spacing:4px;color:var(--accent);text-align:center;margin:.5rem 0;transition:color .3s}
+.flow-timer-display.running{color:var(--green)}
+.flow-timer-display.done{color:var(--accent2)}
+.flow-preset-row{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center;margin-bottom:.9rem}
+.flow-timer-btn-row{display:flex;gap:.6rem;justify-content:center;margin-bottom:1.1rem}
+
+/* Set counter in flow */
+.flow-sets-display{background:var(--surface2);border-radius:12px;padding:1.1rem;text-align:center;margin-top:.8rem}
+.flow-sets-num{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:var(--accent);line-height:1}
+.flow-sets-sub{font-size:.68rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:.7rem}
+.flow-sets-btns{display:flex;gap:.6rem;justify-content:center}
+.flow-set-btn{width:40px;height:40px;border-radius:50%;border:none;font-size:1.2rem;font-weight:700;cursor:pointer;transition:all .15s}
+.flow-set-minus{background:var(--surface3);color:var(--muted)}
+.flow-set-plus{background:var(--accent);color:#0E0E1A}
+.flow-auto-note{font-size:.72rem;color:var(--green);text-align:center;margin-top:.4rem;min-height:1rem}
+
+/* Step nav buttons */
+.step-nav{display:flex;gap:.6rem;margin-top:1.2rem}
+.btn-back{padding:.6rem 1.2rem;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-weight:600;font-size:.82rem;cursor:pointer;transition:all .2s}
+.btn-back:hover{border-color:var(--accent);color:var(--accent)}
+.btn-next{flex:1;padding:.6rem 1.2rem;border-radius:8px;border:none;background:var(--accent);color:#0E0E1A;font-family:'Inter',sans-serif;font-weight:700;font-size:.85rem;cursor:pointer;transition:all .2s;letter-spacing:.3px}
+.btn-next:hover{background:#33DCFF}
+.btn-next:disabled{opacity:.4;cursor:not-allowed}
+.btn-save{flex:1;padding:.6rem 1.2rem;border-radius:8px;border:none;background:var(--green);color:#0E0E1A;font-family:'Inter',sans-serif;font-weight:700;font-size:.85rem;cursor:pointer;transition:all .2s}
+.btn-save:hover{background:#6EEB9F}
+
+/* Log list */
+.log-list{display:flex;flex-direction:column;gap:.6rem}
+.log-entry{background:var(--surface2);border-radius:10px;padding:.9rem 1rem;border-left:3px solid var(--green);position:relative}
+.log-entry-name{font-weight:700;font-size:.9rem;margin-bottom:.25rem}
+.log-entry-meta{font-size:.75rem;color:var(--muted);display:flex;gap:.8rem;flex-wrap:wrap}
+.log-entry-del{position:absolute;top:.6rem;right:.7rem;background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:.78rem;padding:.1rem .35rem;border-radius:4px;transition:color .15s}
+.log-entry-del:hover{color:var(--accent2)}
+.add-log-btn{display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.65rem 1rem;border-radius:9px;border:1px dashed rgba(0,212,255,.35);background:transparent;color:var(--accent);font-family:'Inter',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;width:100%;margin-top:.8rem}
+.add-log-btn:hover{background:rgba(0,212,255,.06);border-style:solid}
+.log-empty{text-align:center;padding:2.5rem 1rem;color:var(--muted);font-size:.85rem}
+
+/* Back-fill note */
+.backfill-note{font-size:.72rem;color:var(--muted);background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.2);border-radius:7px;padding:.5rem .7rem;margin-bottom:.9rem;display:none}
+.backfill-note.show{display:block}
+
+footer{border-top:1px solid var(--border);padding:1.4rem 2rem;text-align:center;font-size:.75rem;color:var(--muted)}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--surface2);border-radius:3px}
+
+@media(max-width:640px){
+  .main-tab .tab-text{display:none}
+  .timer-layout{grid-template-columns:1fr}
+  .flow-timer-display{font-size:3.8rem}
+  .stats-strip{grid-template-columns:repeat(2,1fr)}
+  .part-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="nav-logo">INTERVAL LAB</div>
+  <div class="main-tabs">
+    <button class="main-tab active" onclick="showPage('search',this)"><span>🔍</span><span class="tab-text"> 検索</span></button>
+    <button class="main-tab" onclick="showPage('intervals',this)"><span>⏱</span><span class="tab-text"> インターバル</span></button>
+    <button class="main-tab" onclick="showPage('timer',this)"><span>⏲</span><span class="tab-text"> タイマー</span></button>
+    <button class="main-tab" onclick="showPage('recovery',this)"><span>💤</span><span class="tab-text"> 回復</span></button>
+    <button class="main-tab" onclick="showPage('calendar',this)"><span>📅</span><span class="tab-text"> カレンダー</span></button>
+    <button class="main-tab" onclick="showPage('references',this)"><span>📚</span><span class="tab-text"> 文献</span></button>
+  </div>
+</nav>
+
+<!-- ══ SEARCH ══ -->
+<div id="page-search" class="page active">
+  <div class="hero">
+    <div class="hero-eyebrow">Evidence-Based Training Science</div>
+    <h1>FIND YOUR<br><span>INTERVAL</span></h1>
+    <p class="hero-sub">種目名・部位名で検索して科学的根拠に基づくインターバルを確認</p>
+  </div>
+  <div class="search-wrap">
+    <div class="search-box">
+      <span>🔍</span>
+      <input class="search-input" id="searchInput" type="text" placeholder="例：ベンチプレス、大胸筋、スクワット…" oninput="doSearch()" autocomplete="off">
+      <button class="search-clear" onclick="clearSearch()">✕</button>
+    </div>
+    <div class="filter-row">
+      <button class="filter-pill active" onclick="setFilter('all',this)">すべて</button>
+      <button class="filter-pill" onclick="setFilter('hypertrophy',this)">💪 筋肥大</button>
+      <button class="filter-pill" onclick="setFilter('endurance',this)">🔥 筋持久力</button>
+      <button class="filter-pill" onclick="setFilter('strength',this)">🏋️ 最大筋力</button>
+      <button class="filter-pill" onclick="setFilter('chest',this)">胸</button>
+      <button class="filter-pill" onclick="setFilter('back',this)">背中</button>
+      <button class="filter-pill" onclick="setFilter('legs',this)">脚</button>
+      <button class="filter-pill" onclick="setFilter('shoulder',this)">肩</button>
+      <button class="filter-pill" onclick="setFilter('arms',this)">腕</button>
+      <button class="filter-pill" onclick="setFilter('core',this)">体幹</button>
+    </div>
+  </div>
+  <div class="search-results">
+    <div class="results-count" id="resultsCount"></div>
+    <div class="exercise-grid" id="searchGrid"></div>
+    <div class="no-results" id="noResults" style="display:none">
+      <div style="font-size:2.5rem;margin-bottom:.7rem">🤔</div>
+      <p>「<span id="noResultsQuery"></span>」に一致する種目が見つかりませんでした</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ INTERVALS ══ -->
+<div id="page-intervals" class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="page-eyebrow">Rest Interval Science</div>
+      <div class="page-title">種目別インターバルガイド</div>
+      <p class="page-desc">Schoenfeld et al. (2016) の無作為対照試験では、長インターバル（3分）群は短インターバル（1分）群に比べ筋肥大・筋力増加が有意に大きかった。</p>
+    </div>
+    <div class="alert-box"><strong>エビデンスの概要：</strong> セット間インターバルは筋肉内クレアチンリン酸（PCr）の再合成速度に依存する。PCrは3〜5分で約95%回復する（Greenhaff et al., 1994）。短インターバルで乳酸・代謝産物が増加し持久力適応を促進する（Goto et al., 2004）。</div>
+    <div class="sub-tab-bar">
+      <button class="sub-tab active" onclick="switchSub('hyp',this)">💪 筋肥大</button>
+      <button class="sub-tab" onclick="switchSub('end',this)">🔥 筋持久力</button>
+      <button class="sub-tab" onclick="switchSub('str',this)">🏋️ 最大筋力</button>
+    </div>
+    <div id="sub-hyp" class="sub-panel active"><div class="exercise-grid" id="grid-hyp"></div></div>
+    <div id="sub-end" class="sub-panel"><div class="exercise-grid" id="grid-end"></div></div>
+    <div id="sub-str" class="sub-panel"><div class="exercise-grid" id="grid-str"></div></div>
+  </div>
+</div>
+
+<!-- ══ TIMER ══ -->
+<div id="page-timer" class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="page-eyebrow">Rest Interval Timer</div>
+      <div class="page-title">インターバルタイマー</div>
+      <p class="page-desc">セット間の休息を正確に計測してトレーニングを最適化しよう</p>
+    </div>
+    <div class="timer-layout">
+      <div class="timer-card">
+        <div class="timer-lbl">REST INTERVAL</div>
+        <div class="timer-display" id="timerDisplay">02:00</div>
+        <div class="custom-row">
+          <input type="number" id="customMin" min="0" max="99" value="2">
+          <span>分</span>
+          <input type="number" id="customSec" min="0" max="59" value="0">
+          <span>秒</span>
+          <button class="btn-set" onclick="setCustomTimer()">セット</button>
+        </div>
+        <div class="preset-row">
+          <button class="preset-btn" onclick="selectPreset(this,30)">30秒</button>
+          <button class="preset-btn" onclick="selectPreset(this,60)">1分</button>
+          <button class="preset-btn" onclick="selectPreset(this,90)">1.5分</button>
+          <button class="preset-btn sel" onclick="selectPreset(this,120)">2分</button>
+          <button class="preset-btn" onclick="selectPreset(this,180)">3分</button>
+          <button class="preset-btn" onclick="selectPreset(this,300)">5分</button>
+        </div>
+        <div class="timer-btn-row">
+          <button class="btn btn-primary" id="startBtn" onclick="toggleTimer()">▶ スタート</button>
+          <button class="btn btn-ghost" onclick="resetTimer()">リセット</button>
+        </div>
+      </div>
+      <div class="sets-card">
+        <div class="sets-title">セットカウンター</div>
+        <div class="sets-num" id="setsNum">0</div>
+        <div class="sets-sub">SETS COMPLETED</div>
+        <div class="sets-btns">
+          <button class="sets-btn sets-minus" onclick="changeSets(-1)">−</button>
+          <button class="sets-btn sets-plus" onclick="changeSets(1)">＋</button>
+        </div>
+        <div style="text-align:center;margin-top:.65rem">
+          <button class="btn btn-ghost" style="font-size:.75rem;padding:.38rem .9rem" onclick="resetSets()">リセット</button>
+        </div>
+        <div class="sets-log" id="setsLog"></div>
+      </div>
+    </div>
+    <div class="timer-guide">
+      <div class="rec-card"><div class="rec-icon">💪</div><div class="rec-title">筋肥大</div><div class="rec-body">推奨：<strong>2〜3分</strong><br>PCr再合成に必要な最低限の時間。Schoenfeld 2016</div></div>
+      <div class="rec-card"><div class="rec-icon">🔥</div><div class="rec-title">筋持久力</div><div class="rec-body">推奨：<strong>30〜60秒</strong><br>代謝ストレス蓄積で持久力適応を促進。Goto 2004</div></div>
+      <div class="rec-card"><div class="rec-icon">🏋️</div><div class="rec-title">最大筋力</div><div class="rec-body">推奨：<strong>3〜5分</strong><br>神経系と筋力の完全回復に必要。Willardson 2006</div></div>
+      <div class="rec-card"><div class="rec-icon">⚡</div><div class="rec-title">パワー系</div><div class="rec-body">推奨：<strong>3〜5分</strong><br>爆発力維持のためPCr完全回復が必要。Greenhaff 1994</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ RECOVERY ══ -->
+<div id="page-recovery" class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="page-eyebrow">Muscle Recovery Science</div>
+      <div class="page-title">筋肉の回復タイムライン</div>
+      <p class="page-desc">MacDougall et al. (1995) では筋タンパク質合成（MPS）の亢進は運動後24〜48時間持続。</p>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.3rem;margin-bottom:1.8rem">
+      <div style="font-size:.68rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:.9rem">回復フェーズ タイムライン</div>
+      <div style="display:flex;border-radius:6px;overflow:hidden;height:12px;margin-bottom:.65rem">
+        <div style="flex:2;background:var(--accent);opacity:.9"></div>
+        <div style="flex:22;background:#7C3AED;opacity:.7"></div>
+        <div style="flex:24;background:var(--accent2);opacity:.7"></div>
+        <div style="flex:24;background:var(--green);opacity:.7"></div>
+      </div>
+      <div style="display:flex;font-size:.68rem;color:var(--muted)">
+        <div style="flex:2;color:var(--accent)">0h</div>
+        <div style="flex:22;color:#A78BFA">2h</div>
+        <div style="flex:24;color:var(--accent2)">24h</div>
+        <div style="flex:24;color:var(--green)">48h</div>
+        <div style="color:var(--green)">72h</div>
+      </div>
+    </div>
+    <div class="recovery-grid" style="margin-bottom:2rem">
+      <div class="rec-card"><div class="rec-icon">⚡</div><div class="rec-title" style="color:var(--accent)">0〜2時間</div><div class="rec-body">グリコーゲン補充の<strong>ゴールデンタイム</strong>。炭水化物＋タンパク質を摂取するとインスリン感受性が高く、再合成速度が最大化される（Ivy et al., 2002）。</div></div>
+      <div class="rec-card"><div class="rec-icon">🔬</div><div class="rec-title" style="color:#A78BFA">2〜24時間</div><div class="rec-body"><strong>筋タンパク質合成（MPS）</strong>が亢進状態を維持。タンパク質分散摂取（20〜40g×4回）が最も効果的（Areta et al., 2013）。</div></div>
+      <div class="rec-card"><div class="rec-icon">💤</div><div class="rec-title" style="color:var(--accent2)">24〜48時間</div><div class="rec-body"><strong>筋肉痛（DOMS）のピーク</strong>。成長ホルモンは深睡眠中に分泌され筋組織の再合成を促進する。7〜9時間の睡眠が回復速度を改善（Dattilo et al., 2011）。</div></div>
+      <div class="rec-card"><div class="rec-icon">✅</div><div class="rec-title" style="color:var(--green)">48〜72時間</div><div class="rec-body">大筋群（脚・背中・胸）の<strong>ほぼ完全な回復</strong>。高強度・高ボリュームでは72時間以上必要な場合もある（Kraemer & Ratamess, 2004）。</div></div>
+    </div>
+    <div class="page-header"><div class="page-eyebrow">Part-by-Part Recovery</div><div class="page-title">部位別 推奨回復時間</div></div>
+    <div class="recovery-grid">
+      <div class="rec-card"><div class="rec-icon">🦵</div><div class="rec-title">脚</div><div class="rec-body" style="margin-top:.35rem">推奨休息：<strong>48〜72時間</strong><br>高ボリュームスクワット後は神経・筋両面での疲労が大きい（Behm et al., 2002）。</div></div>
+      <div class="rec-card"><div class="rec-icon">🔙</div><div class="rec-title">背中</div><div class="rec-body" style="margin-top:.35rem">推奨休息：<strong>48〜72時間</strong><br>デッドリフトや高ボリュームロウイングは脊柱起立筋への負担が大きい（Willardson, 2006）。</div></div>
+      <div class="rec-card"><div class="rec-icon">💪</div><div class="rec-title">胸</div><div class="rec-body" style="margin-top:.35rem">推奨休息：<strong>48〜72時間</strong><br>週2回のベンチプレスが週1回より筋肥大効果が高い（Ogasawara et al., 2013）。</div></div>
+      <div class="rec-card"><div class="rec-icon">🙆</div><div class="rec-title">肩</div><div class="rec-body" style="margin-top:.35rem">推奨休息：<strong>48時間</strong><br>中サイズの筋群のため回復は比較的早い（NSCA, 2016）。</div></div>
+      <div class="rec-card"><div class="rec-icon">💪</div><div class="rec-title">腕</div><div class="rec-body" style="margin-top:.35rem">推奨休息：<strong>24〜48時間</strong><br>小筋群のため回復は早いが、シナジスト疲労に注意（Kraemer & Ratamess, 2004）。</div></div>
+      <div class="rec-card"><div class="rec-icon">🫀</div><div class="rec-title">体幹</div><div class="rec-body" style="margin-top:.35rem">推奨休息：<strong>24〜48時間</strong><br>高強度コアトレ後は48時間推奨（ACSM, 2009）。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CALENDAR ══ -->
+<div id="page-calendar" class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="page-eyebrow">Workout Log</div>
+      <div class="page-title">トレーニングカレンダー</div>
+      <p class="page-desc">日付を選択 → 部位 → 種目 → 重量 → タイマーの順で記録できます。過去の日付にも追加可能。</p>
+    </div>
+    <div class="stats-strip">
+      <div class="stat-box"><div class="stat-num" id="statTotal">0</div><div class="stat-label">総トレーニング日数</div></div>
+      <div class="stat-box"><div class="stat-num" id="statMonth">0</div><div class="stat-label">今月のトレーニング</div></div>
+      <div class="stat-box"><div class="stat-num" id="statStreak">0</div><div class="stat-label">連続日数 🔥</div></div>
+    </div>
+    <div class="cal-page-layout">
+      <div>
+        <div class="calendar-widget">
+          <div class="cal-nav">
+            <button class="cal-nav-btn" onclick="changeMonth(-1)">‹</button>
+            <div class="cal-month-label" id="calMonthLabel"></div>
+            <button class="cal-nav-btn" onclick="changeMonth(1)">›</button>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+      </div>
+      <div class="flow-panel" id="flowPanel">
+        <div class="log-empty" style="padding:3rem 1rem">
+          <div style="font-size:2.2rem;margin-bottom:.7rem">📅</div>
+          <p>カレンダーから<strong>日付を選択</strong>して<br>トレーニングを記録しましょう</p>
+          <p style="font-size:.75rem;margin-top:.5rem;color:var(--muted)">過去の日付も選択して後から記録できます</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ REFERENCES ══ -->
+<div id="page-references" class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="page-eyebrow">Scientific References</div>
+      <div class="page-title">参考文献</div>
+      <p class="page-desc">本サイトに記載されている全ての数値は下記の査読済み研究に基づいています</p>
+    </div>
+    <div class="ref-list">
+      <div class="ref-item"><span class="ref-num">[1]</span>Schoenfeld, B.J., Ogborn, D., Krieger, J.W. (2016). <em>Effects of Resistance Training Frequency on Measures of Muscle Hypertrophy.</em> Sports Medicine, 46(11), 1689–1697.</div>
+      <div class="ref-item"><span class="ref-num">[2]</span>De Salles, B.F., et al. (2009). <em>Rest interval between sets in strength training.</em> Sports Medicine, 39(9), 765–777.</div>
+      <div class="ref-item"><span class="ref-num">[3]</span>Willardson, J.M. (2006). <em>Factors affecting the length of the rest interval between resistance exercise sets.</em> J Strength Cond Res, 20(4), 978–984.</div>
+      <div class="ref-item"><span class="ref-num">[4]</span>Greenhaff, P.L., et al. (1994). <em>Influence of oral creatine supplementation of muscle torque during repeated bouts of maximal voluntary exercise.</em> Clinical Science, 84(5), 565–571.</div>
+      <div class="ref-item"><span class="ref-num">[5]</span>Goto, K., et al. (2004). <em>The impact of metabolic stress on hormonal responses and muscular adaptations.</em> Med Sci Sports Exerc, 37(6), 955–963.</div>
+      <div class="ref-item"><span class="ref-num">[6]</span>Kraemer, W.J. & Ratamess, N.A. (2004). <em>Fundamentals of resistance training.</em> Med Sci Sports Exerc, 36(4), 674–688.</div>
+      <div class="ref-item"><span class="ref-num">[7]</span>ACSM (2009). <em>Progression models in resistance training for healthy adults.</em> Med Sci Sports Exerc, 41(3), 687–708.</div>
+      <div class="ref-item"><span class="ref-num">[8]</span>Areta, J.L., et al. (2013). <em>Timing and distribution of protein ingestion during prolonged recovery from resistance exercise.</em> J Physiology, 591(9), 2319–2331.</div>
+      <div class="ref-item"><span class="ref-num">[9]</span>Ivy, J.L., et al. (2002). <em>Early postexercise muscle glycogen recovery is enhanced with a carbohydrate-protein supplement.</em> J Appl Physiology, 93(4), 1337–1344.</div>
+      <div class="ref-item"><span class="ref-num">[10]</span>Dattilo, M., et al. (2011). <em>Sleep and muscle recovery: endocrinological and molecular basis.</em> Medical Hypotheses, 77(2), 220–222.</div>
+      <div class="ref-item"><span class="ref-num">[11]</span>MacDougall, J.D., et al. (1995). <em>The time course for elevated muscle protein synthesis following heavy resistance exercise.</em> Can J Appl Physiology, 20(4), 480–486.</div>
+      <div class="ref-item"><span class="ref-num">[12]</span>Ogasawara, R., et al. (2013). <em>Comparison of muscle hypertrophy following 6-month of continuous and periodic strength training.</em> Eur J Appl Physiology, 113(4), 975–985.</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>INTERVAL LAB — 査読済み研究に基づく筋トレ科学ガイド</p>
+  <p style="margin-top:.35rem;font-size:.7rem">本サイトの情報は教育目的です。医療上の問題は専門家にご相談ください。</p>
+</footer>
+
+<script>
+// ══════════════════════════════════════
+//  EXERCISE DATA
+// ══════════════════════════════════════
+const PARTS = [
+  { key:'chest',    label:'胸',   icon:'💪', color:'#00D4FF' },
+  { key:'back',     label:'背中', icon:'🔙', color:'#A78BFA' },
+  { key:'legs',     label:'脚',   icon:'🦵', color:'#4ADE80' },
+  { key:'shoulder', label:'肩',   icon:'🙆', color:'#FF6B35' },
+  { key:'arms',     label:'腕',   icon:'💪', color:'#F472B6' },
+  { key:'core',     label:'体幹', icon:'🫀', color:'#FBBF24' },
+];
+
+const EXERCISES = [
+  // chest
+  { id:'bench',      name:'ベンチプレス',             parts:['chest'],           types:['hypertrophy'],            interval:'2〜3分', sec:120, intensity:'67–85% 1RM', reps:'6〜12', bar:75,
+    primary:['大胸筋'],    secondary:['上腕三頭筋','三角筋前部'],    svgHighlight:['pec_l','pec_r'], svgSecondary:['tri_l','tri_r','delt_ant_l','delt_ant_r'] },
+  { id:'incline',    name:'インクラインベンチプレス', parts:['chest'],           types:['hypertrophy'],            interval:'2〜3分', sec:120, intensity:'65–80% 1RM', reps:'8〜12', bar:72,
+    primary:['上部大胸筋'], secondary:['三角筋前部','上腕三頭筋'],   svgHighlight:['pec_upper_l','pec_upper_r'], svgSecondary:['delt_ant_l','delt_ant_r','tri_l','tri_r'] },
+  { id:'pushup',     name:'腕立て伏せ',               parts:['chest'],           types:['endurance'],              interval:'45〜60秒',sec:45,  intensity:'体重',       reps:'15〜30',bar:32,
+    primary:['大胸筋'],    secondary:['上腕三頭筋'],                svgHighlight:['pec_l','pec_r'], svgSecondary:['tri_l','tri_r'] },
+  // back
+  { id:'deadlift',   name:'デッドリフト',             parts:['back','legs'],     types:['hypertrophy','strength'], interval:'3〜5分', sec:180, intensity:'70–85% 1RM', reps:'4〜8',  bar:90,
+    primary:['広背筋','脊柱起立筋'], secondary:['ハムストリングス','臀筋'], svgHighlight:['lat_l','lat_r','erector_l','erector_r'], svgSecondary:['ham_l','ham_r','glute_l','glute_r'] },
+  { id:'latpull',    name:'ラットプルダウン',         parts:['back'],            types:['hypertrophy'],            interval:'2〜3分', sec:120, intensity:'67–80% 1RM', reps:'6〜12', bar:72,
+    primary:['広背筋'],    secondary:['菱形筋','上腕二頭筋'],        svgHighlight:['lat_l','lat_r'], svgSecondary:['rhomboid_l','rhomboid_r','bi_l','bi_r'] },
+  { id:'pullup',     name:'懸垂',                     parts:['back','arms'],     types:['hypertrophy','strength'], interval:'2〜3分', sec:120, intensity:'体重〜加重', reps:'5〜12', bar:72,
+    primary:['広背筋'],    secondary:['上腕二頭筋','菱形筋'],        svgHighlight:['lat_l','lat_r'], svgSecondary:['bi_l','bi_r','rhomboid_l','rhomboid_r'] },
+  { id:'row',        name:'バーベルロウ',             parts:['back'],            types:['hypertrophy'],            interval:'2〜3分', sec:120, intensity:'67–80% 1RM', reps:'6〜12', bar:72,
+    primary:['広背筋','菱形筋'], secondary:['僧帽筋','上腕二頭筋'],  svgHighlight:['lat_l','lat_r','rhomboid_l','rhomboid_r'], svgSecondary:['trap_l','trap_r','bi_l','bi_r'] },
+  // legs
+  { id:'squat',      name:'スクワット',               parts:['legs'],            types:['hypertrophy'],            interval:'2〜3分', sec:120, intensity:'67–85% 1RM', reps:'6〜12', bar:75,
+    primary:['大腿四頭筋'], secondary:['ハムストリングス','臀筋'],   svgHighlight:['quad_l','quad_r'], svgSecondary:['ham_l','ham_r','glute_l','glute_r'] },
+  { id:'legpress',   name:'レッグプレス',             parts:['legs'],            types:['endurance'],              interval:'45〜90秒',sec:45,  intensity:'50–65% 1RM', reps:'15〜20',bar:35,
+    primary:['大腿四頭筋'], secondary:['ハムストリングス','臀筋'],   svgHighlight:['quad_l','quad_r'], svgSecondary:['ham_l','ham_r','glute_l','glute_r'] },
+  { id:'lunge',      name:'ランジ',                   parts:['legs'],            types:['hypertrophy'],            interval:'1.5〜2分',sec:90,  intensity:'体重〜65%',  reps:'10〜15',bar:60,
+    primary:['大腿四頭筋','臀筋'], secondary:['ハムストリングス'],   svgHighlight:['quad_l','quad_r','glute_l','glute_r'], svgSecondary:['ham_l','ham_r'] },
+  { id:'calf',       name:'カーフレイズ',             parts:['legs'],            types:['endurance'],              interval:'30〜60秒',sec:30,  intensity:'40–60%',     reps:'20〜30',bar:28,
+    primary:['下腿三頭筋'], secondary:[],                            svgHighlight:['calf_l','calf_r'], svgSecondary:[] },
+  // shoulder
+  { id:'ohp',        name:'オーバーヘッドプレス',     parts:['shoulder'],        types:['hypertrophy'],            interval:'2〜3分', sec:120, intensity:'67–80% 1RM', reps:'8〜12', bar:72,
+    primary:['三角筋'],    secondary:['上腕三頭筋','僧帽筋'],        svgHighlight:['delt_l','delt_r'], svgSecondary:['tri_l','tri_r','trap_l','trap_r'] },
+  { id:'lateral',    name:'サイドレイズ',             parts:['shoulder'],        types:['hypertrophy'],            interval:'1〜1.5分',sec:60,  intensity:'30–50%',     reps:'12〜20',bar:45,
+    primary:['三角筋中部'], secondary:['僧帽筋上部'],                svgHighlight:['delt_l','delt_r'], svgSecondary:['trap_l','trap_r'] },
+  // arms
+  { id:'curl',       name:'バーベルカール',           parts:['arms'],            types:['hypertrophy'],            interval:'1〜2分', sec:60,  intensity:'65–80% 1RM', reps:'8〜15', bar:50,
+    primary:['上腕二頭筋'], secondary:['腕橈骨筋'],                  svgHighlight:['bi_l','bi_r'], svgSecondary:['brachioradialis_l','brachioradialis_r'] },
+  { id:'tricep',     name:'トライセプスプレスダウン', parts:['arms'],            types:['hypertrophy'],            interval:'1〜2分', sec:60,  intensity:'65–80% 1RM', reps:'8〜15', bar:50,
+    primary:['上腕三頭筋'], secondary:[],                            svgHighlight:['tri_l','tri_r'], svgSecondary:[] },
+  // core
+  { id:'plank',      name:'プランク',                 parts:['core'],            types:['endurance'],              interval:'30〜45秒',sec:30,  intensity:'体重',       reps:'30〜60秒',bar:25,
+    primary:['腹直筋','腹横筋'], secondary:['脊柱起立筋'],           svgHighlight:['abs_upper','abs_lower'], svgSecondary:['erector_l','erector_r'] },
+  { id:'crunch',     name:'クランチ',                 parts:['core'],            types:['endurance'],              interval:'30〜45秒',sec:30,  intensity:'体重',       reps:'15〜25',bar:25,
+    primary:['腹直筋'],    secondary:['腹斜筋'],                     svgHighlight:['abs_upper','abs_lower'], svgSecondary:['oblique_l','oblique_r'] },
+  { id:'circuit',    name:'サーキットトレーニング',   parts:['core','chest','legs','back'],types:['endurance'],   interval:'30〜60秒',sec:30,  intensity:'40–60%',     reps:'15〜25',bar:30,
+    primary:['全身'],      secondary:[],                            svgHighlight:['pec_l','pec_r','quad_l','quad_r','lat_l','lat_r','abs_upper'], svgSecondary:[] },
+  // strength
+  { id:'bench_s',    name:'ベンチプレス（高重量）',   parts:['chest'],           types:['strength'],               interval:'3〜5分', sec:180, intensity:'>85% 1RM',   reps:'1〜5',  bar:90,
+    primary:['大胸筋'],    secondary:['上腕三頭筋'],                svgHighlight:['pec_l','pec_r'], svgSecondary:['tri_l','tri_r'] },
+  { id:'squat_s',    name:'スクワット（高重量）',     parts:['legs'],            types:['strength'],               interval:'3〜5分', sec:180, intensity:'>85% 1RM',   reps:'1〜5',  bar:90,
+    primary:['大腿四頭筋'], secondary:['ハムストリングス','臀筋'],   svgHighlight:['quad_l','quad_r'], svgSecondary:['ham_l','ham_r','glute_l','glute_r'] },
+  { id:'deadlift_s', name:'デッドリフト（高重量）',   parts:['back'],            types:['strength'],               interval:'4〜5分', sec:240, intensity:'>85% 1RM',   reps:'1〜3',  bar:95,
+    primary:['広背筋','脊柱起立筋'], secondary:['ハムストリングス'], svgHighlight:['lat_l','lat_r','erector_l','erector_r'], svgSecondary:['ham_l','ham_r'] },
+  { id:'ohp_s',      name:'オーバーヘッドプレス（高重量）',parts:['shoulder'],  types:['strength'],               interval:'3〜5分', sec:180, intensity:'>80% 1RM',   reps:'1〜5',  bar:88,
+    primary:['三角筋'],    secondary:['上腕三頭筋'],                svgHighlight:['delt_l','delt_r'], svgSecondary:['tri_l','tri_r'] },
+];
+
+const TYPE_INFO = {
+  hypertrophy:{ label:'筋肥大',   cls:'tag-hyp', vc:'' },
+  endurance:  { label:'筋持久力', cls:'tag-end', vc:'orange' },
+  strength:   { label:'最大筋力', cls:'tag-str', vc:'green' },
+};
+const EV = {
+  hypertrophy:'Schoenfeld 2016; De Salles 2009',
+  endurance:  'Goto 2004; Kraemer 2004',
+  strength:   'Willardson 2006; NSCA 2016',
+};
+
+// ══════════════════════════════════════
+//  SVG MUSCLE BODY
+// ══════════════════════════════════════
+function buildMuscleSVG(highlightIds, secondaryIds) {
+  // Simple front-body SVG with named regions
+  const REGIONS = {
+    // Head
+    head: `<ellipse cx="80" cy="18" rx="13" ry="15" fill="#2E2E4A" stroke="#3A3A5A" stroke-width="1"/>`,
+    neck: `<rect x="74" y="31" width="12" height="8" rx="3" fill="#2E2E4A"/>`,
+    // Torso
+    torso:`<rect x="55" y="39" width="50" height="55" rx="6" fill="#252540"/>`,
+    // Pec
+    pec_l:`<ellipse cx="70" cy="55" rx="14" ry="12" fill="ID_PEC_L"/>`,
+    pec_r:`<ellipse cx="90" cy="55" rx="14" ry="12" fill="ID_PEC_R"/>`,
+    pec_upper_l:`<ellipse cx="70" cy="46" rx="12" ry="8" fill="ID_PEC_UL"/>`,
+    pec_upper_r:`<ellipse cx="90" cy="46" rx="12" ry="8" fill="ID_PEC_UR"/>`,
+    // Deltoids
+    delt_l:`<ellipse cx="53" cy="47" rx="9" ry="10" fill="ID_DELT_L"/>`,
+    delt_r:`<ellipse cx="107" cy="47" rx="9" ry="10" fill="ID_DELT_R"/>`,
+    delt_ant_l:`<ellipse cx="55" cy="44" rx="7" ry="7" fill="ID_DANT_L"/>`,
+    delt_ant_r:`<ellipse cx="105" cy="44" rx="7" ry="7" fill="ID_DANT_R"/>`,
+    // Traps
+    trap_l:`<polygon points="67,39 80,43 67,55" fill="ID_TRAP_L"/>`,
+    trap_r:`<polygon points="93,39 80,43 93,55" fill="ID_TRAP_R"/>`,
+    // Abs
+    abs_upper:`<rect x="67" y="70" width="26" height="12" rx="3" fill="ID_ABS_U"/>`,
+    abs_lower:`<rect x="67" y="84" width="26" height="12" rx="3" fill="ID_ABS_L"/>`,
+    // Obliques
+    oblique_l:`<ellipse cx="60" cy="82" rx="7" ry="12" fill="ID_OBL_L"/>`,
+    oblique_r:`<ellipse cx="100" cy="82" rx="7" ry="12" fill="ID_OBL_R"/>`,
+    // Upper arm biceps
+    bi_l:`<ellipse cx="42" cy="68" rx="7" ry="14" fill="ID_BI_L"/>`,
+    bi_r:`<ellipse cx="118" cy="68" rx="7" ry="14" fill="ID_BI_R"/>`,
+    // Triceps (back, shown as side strip)
+    tri_l:`<ellipse cx="37" cy="68" rx="5" ry="12" fill="ID_TRI_L"/>`,
+    tri_r:`<ellipse cx="123" cy="68" rx="5" ry="12" fill="ID_TRI_R"/>`,
+    // Forearms
+    brachioradialis_l:`<ellipse cx="38" cy="92" rx="5" ry="12" fill="ID_BRR_L"/>`,
+    brachioradialis_r:`<ellipse cx="122" cy="92" rx="5" ry="12" fill="ID_BRR_R"/>`,
+    // Lats (visible from front as side)
+    lat_l:`<ellipse cx="53" cy="73" rx="8" ry="18" fill="ID_LAT_L"/>`,
+    lat_r:`<ellipse cx="107" cy="73" rx="8" ry="18" fill="ID_LAT_R"/>`,
+    // Rhomboid (shown back-upper)
+    rhomboid_l:`<ellipse cx="68" cy="45" rx="5" ry="6" fill="ID_RHO_L"/>`,
+    rhomboid_r:`<ellipse cx="92" cy="45" rx="5" ry="6" fill="ID_RHO_R"/>`,
+    // Erector
+    erector_l:`<rect x="70" y="91" width="8" height="10" rx="3" fill="ID_ERE_L"/>`,
+    erector_r:`<rect x="82" y="91" width="8" height="10" rx="3" fill="ID_ERE_R"/>`,
+    // Hips/pelvis
+    hips:`<rect x="60" y="97" width="40" height="16" rx="5" fill="#252540"/>`,
+    // Glutes (visible from front slightly)
+    glute_l:`<ellipse cx="68" cy="108" rx="12" ry="8" fill="ID_GLUTE_L"/>`,
+    glute_r:`<ellipse cx="92" cy="108" rx="12" ry="8" fill="ID_GLUTE_R"/>`,
+    // Quads
+    quad_l:`<ellipse cx="68" cy="145" rx="13" ry="28" fill="ID_QUAD_L"/>`,
+    quad_r:`<ellipse cx="92" cy="145" rx="13" ry="28" fill="ID_QUAD_R"/>`,
+    // Hamstrings (slightly behind quad)
+    ham_l:`<ellipse cx="66" cy="148" rx="10" ry="22" fill="ID_HAM_L"/>`,
+    ham_r:`<ellipse cx="94" cy="148" rx="10" ry="22" fill="ID_HAM_R"/>`,
+    // Calves
+    calf_l:`<ellipse cx="68" cy="210" rx="10" ry="20" fill="ID_CALF_L"/>`,
+    calf_r:`<ellipse cx="92" cy="210" rx="10" ry="20" fill="ID_CALF_R"/>`,
+    // Knees
+    knee_l:`<ellipse cx="68" cy="178" rx="9" ry="7" fill="#2E2E4A"/>`,
+    knee_r:`<ellipse cx="92" cy="178" rx="9" ry="7" fill="#2E2E4A"/>`,
+    // Shins
+    shin_l:`<ellipse cx="68" cy="196" rx="7" ry="13" fill="#252540"/>`,
+    shin_r:`<ellipse cx="92" cy="196" rx="7" ry="13" fill="#252540"/>`,
+    // Feet
+    foot_l:`<ellipse cx="68" cy="234" rx="9" ry="6" fill="#2E2E4A"/>`,
+    foot_r:`<ellipse cx="92" cy="234" rx="9" ry="6" fill="#2E2E4A"/>`,
+  };
+
+  const C_PRIMARY   = '#00D4FF';
+  const C_SECONDARY = '#FF6B35';
+  const C_DEFAULT   = '#2E2E4A';
+  const C_BODY      = '#252540';
+
+  const idMap = {
+    pec_l:'ID_PEC_L',pec_r:'ID_PEC_R',pec_upper_l:'ID_PEC_UL',pec_upper_r:'ID_PEC_UR',
+    delt_l:'ID_DELT_L',delt_r:'ID_DELT_R',delt_ant_l:'ID_DANT_L',delt_ant_r:'ID_DANT_R',
+    trap_l:'ID_TRAP_L',trap_r:'ID_TRAP_R',
+    abs_upper:'ID_ABS_U',abs_lower:'ID_ABS_L',
+    oblique_l:'ID_OBL_L',oblique_r:'ID_OBL_R',
+    bi_l:'ID_BI_L',bi_r:'ID_BI_R',
+    tri_l:'ID_TRI_L',tri_r:'ID_TRI_R',
+    brachioradialis_l:'ID_BRR_L',brachioradialis_r:'ID_BRR_R',
+    lat_l:'ID_LAT_L',lat_r:'ID_LAT_R',
+    rhomboid_l:'ID_RHO_L',rhomboid_r:'ID_RHO_R',
+    erector_l:'ID_ERE_L',erector_r:'ID_ERE_R',
+    glute_l:'ID_GLUTE_L',glute_r:'ID_GLUTE_R',
+    quad_l:'ID_QUAD_L',quad_r:'ID_QUAD_R',
+    ham_l:'ID_HAM_L',ham_r:'ID_HAM_R',
+    calf_l:'ID_CALF_L',calf_r:'ID_CALF_R',
+  };
+
+  let svgHtml = Object.entries(REGIONS).map(([key, shape]) => {
+    let color = C_DEFAULT;
+    if (key === 'torso' || key === 'hips') color = C_BODY;
+    if (highlightIds.includes(key)) color = C_PRIMARY;
+    else if (secondaryIds.includes(key)) color = C_SECONDARY;
+    const mappedId = idMap[key];
+    if (mappedId) return shape.replace(mappedId, color);
+    return shape;
+  }).join('');
+
+  return `<svg viewBox="0 0 160 245" xmlns="http://www.w3.org/2000/svg">
+    <rect width="160" height="245" fill="transparent"/>
+    ${svgHtml}
+  </svg>`;
+}
+
+// ══════════════════════════════════════
+//  CARD BUILDER (for search/interval pages)
+// ══════════════════════════════════════
+function buildCard(ex) {
+  const p = ex.types[0];
+  const vc = TYPE_INFO[p].vc;
+  const mc = vc ? `card-muscle ${vc}` : 'card-muscle';
+  const tags = ex.types.map(t=>`<span class="tag ${TYPE_INFO[t].cls}">${TYPE_INFO[t].label}</span>`).join('');
+  const fill = vc ? `bar-fill ${vc}` : 'bar-fill';
+  const muscleTxt = ex.primary.join('・') + (ex.secondary.length ? ` / ${ex.secondary.join('・')}` : '');
+  return `<div class="exercise-card">
+    <div class="card-header">
+      <div class="${mc}">${muscleTxt}</div>
+      <div class="card-title">${ex.name}</div>
+      <div class="card-tags">${tags}</div>
+    </div>
+    <div class="card-body">
+      <div class="interval-row"><span class="interval-label">推奨インターバル</span><span class="interval-value ${vc}" style="font-size:1.4rem">${ex.interval}</span></div>
+      <div class="bar-bg"><div class="${fill}" style="width:${ex.bar}%"></div></div>
+      <div class="interval-row"><span class="interval-label">負荷強度</span><span class="interval-value ${vc}" style="font-size:1.05rem">${ex.intensity}</span></div>
+      <div class="interval-row"><span class="interval-label">推奨レップ数</span><span class="interval-value ${vc}">${ex.reps} rep</span></div>
+      <div class="evidence-tag"><span class="ev-dot"></span>${EV[p]}</div>
+      <div class="muscle-map-wrap" style="margin-top:.9rem">
+        <div class="muscle-map-svg-box">${buildMuscleSVG(ex.svgHighlight, ex.svgSecondary)}</div>
+        <div class="muscle-map-legend">
+          <div class="legend-title">効く部位</div>
+          ${ex.primary.map(m=>`<div class="legend-item"><span class="legend-dot" style="background:#00D4FF"></span><span>${m}（メイン）</span></div>`).join('')}
+          ${ex.secondary.map(m=>`<div class="legend-item"><span class="legend-dot" style="background:#FF6B35"></span><span>${m}（サポート）</span></div>`).join('')}
+        </div>
+      </div>
+      <div class="card-btn-row">
+        <button class="card-btn" onclick="launchTimer(${ex.sec},'${ex.name}')">⏲ タイマーをセット</button>
+        <button class="card-btn log" onclick="goCalendarAndLog('${ex.id}')">＋ 記録する</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ══════════════════════════════════════
+//  SEARCH
+// ══════════════════════════════════════
+let currentFilter = 'all';
+const ALIAS = {'胸':'chest','大胸筋':'chest','背中':'back','背':'back','広背筋':'back','脚':'legs','足':'legs','太もも':'legs','大腿':'legs','肩':'shoulder','三角筋':'shoulder','腕':'arms','上腕':'arms','体幹':'core','腹筋':'core','腹':'core'};
+
+function doSearch() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  let res = EXERCISES;
+  if (currentFilter !== 'all') {
+    if (['hypertrophy','endurance','strength'].includes(currentFilter)) res = res.filter(e=>e.types.includes(currentFilter));
+    else res = res.filter(e=>e.parts.includes(currentFilter));
+  }
+  if (q) res = res.filter(e=>
+    e.name.toLowerCase().includes(q) ||
+    e.primary.some(m=>m.toLowerCase().includes(q)) ||
+    e.secondary.some(m=>m.toLowerCase().includes(q)) ||
+    e.parts.some(p=>p.toLowerCase().includes(q)) ||
+    (ALIAS[q] && e.parts.includes(ALIAS[q]))
+  );
+  const grid=document.getElementById('searchGrid'), noRes=document.getElementById('noResults'), cnt=document.getElementById('resultsCount');
+  if (!res.length) { grid.innerHTML=''; noRes.style.display='block'; document.getElementById('noResultsQuery').textContent=q||currentFilter; cnt.textContent=''; }
+  else { noRes.style.display='none'; grid.innerHTML=res.map(buildCard).join(''); cnt.textContent=`${res.length}件の種目が見つかりました`; }
+}
+function setFilter(f,el) { currentFilter=f; document.querySelectorAll('.filter-pill').forEach(p=>p.classList.remove('active')); el.classList.add('active'); doSearch(); }
+function clearSearch() { document.getElementById('searchInput').value=''; doSearch(); }
+
+// ══════════════════════════════════════
+//  INTERVAL GRIDS
+// ══════════════════════════════════════
+function renderIntervalGrids() {
+  document.getElementById('grid-hyp').innerHTML=EXERCISES.filter(e=>e.types.includes('hypertrophy')).map(buildCard).join('');
+  document.getElementById('grid-end').innerHTML=EXERCISES.filter(e=>e.types.includes('endurance')).map(buildCard).join('');
+  document.getElementById('grid-str').innerHTML=EXERCISES.filter(e=>e.types.includes('strength')).map(buildCard).join('');
+}
+
+// ══════════════════════════════════════
+//  PAGE / SUB NAV
+// ══════════════════════════════════════
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.main-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  btn.classList.add('active');
+  if (id==='calendar') { renderCalendar(); updateStats(); }
+}
+function switchSub(id,btn) {
+  document.querySelectorAll('.sub-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sub-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sub-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ══════════════════════════════════════
+//  STANDALONE TIMER (timer tab)
+// ══════════════════════════════════════
+let totalSec=120,remaining=120,running=false,timerIv=null;
+function updateDisplay(){const m=Math.floor(remaining/60),s=remaining%60;document.getElementById('timerDisplay').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function selectPreset(el,sec){resetTimer();totalSec=sec;remaining=sec;document.querySelectorAll('.preset-btn').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');document.getElementById('customMin').value=Math.floor(sec/60);document.getElementById('customSec').value=sec%60;updateDisplay()}
+function setCustomTimer(){const m=parseInt(document.getElementById('customMin').value)||0,s=parseInt(document.getElementById('customSec').value)||0,sec=m*60+s;if(sec<=0)return;resetTimer();totalSec=sec;remaining=sec;document.querySelectorAll('.preset-btn').forEach(b=>b.classList.remove('sel'));updateDisplay()}
+function toggleTimer(){
+  if(running){clearInterval(timerIv);running=false;document.getElementById('startBtn').textContent='▶ スタート';document.getElementById('timerDisplay').className='timer-display';}
+  else{if(remaining<=0)remaining=totalSec;running=true;document.getElementById('startBtn').textContent='⏸ 一時停止';document.getElementById('timerDisplay').className='timer-display running';
+    timerIv=setInterval(()=>{remaining--;updateDisplay();if(remaining<=0){clearInterval(timerIv);running=false;document.getElementById('startBtn').textContent='▶ スタート';document.getElementById('timerDisplay').className='timer-display done';document.getElementById('timerDisplay').textContent='GO!';}},1000);}
+}
+function resetTimer(){clearInterval(timerIv);running=false;remaining=totalSec;document.getElementById('startBtn').textContent='▶ スタート';document.getElementById('timerDisplay').className='timer-display';updateDisplay()}
+function launchTimer(sec,name){showPage('timer',document.querySelectorAll('.main-tab')[2]);resetTimer();totalSec=sec;remaining=sec;document.querySelectorAll('.preset-btn').forEach(b=>b.classList.remove('sel'));document.getElementById('customMin').value=Math.floor(sec/60);document.getElementById('customSec').value=sec%60;updateDisplay()}
+let sets=0;const setLog=[];
+function changeSets(d){sets=Math.max(0,sets+d);document.getElementById('setsNum').textContent=sets;if(d>0){const t=new Date(),ts=`${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')}:${String(t.getSeconds()).padStart(2,'0')}`;setLog.unshift(`Set <span>${sets}</span> — ${ts}`);document.getElementById('setsLog').innerHTML=setLog.slice(0,10).map(e=>`<div class="log-item">${e}</div>`).join('');}}
+function resetSets(){sets=0;setLog.length=0;document.getElementById('setsNum').textContent=0;document.getElementById('setsLog').innerHTML=''}
+
+// ══════════════════════════════════════
+//  CALENDAR
+// ══════════════════════════════════════
+let calYear,calMonth,selectedDate='';
+
+function todayStr(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function getLogs(){try{return JSON.parse(localStorage.getItem('il_logs2')||'{}')}catch{return{}}}
+function saveLogs(o){localStorage.setItem('il_logs2',JSON.stringify(o))}
+
+function renderCalendar(){
+  const today=new Date();
+  if(!calYear){calYear=today.getFullYear();calMonth=today.getMonth();}
+  const logs=getLogs();
+  document.getElementById('calMonthLabel').textContent=`${calYear}年 ${calMonth+1}月`;
+  const first=new Date(calYear,calMonth,1).getDay();
+  const days=new Date(calYear,calMonth+1,0).getDate();
+  const prevDays=new Date(calYear,calMonth,0).getDate();
+  const DOWS=['日','月','火','水','木','金','土'];
+  let html=DOWS.map(d=>`<div class="cal-dow">${d}</div>`).join('');
+  for(let i=first-1;i>=0;i--)html+=`<div class="cal-day other-month">${prevDays-i}</div>`;
+  const t=todayStr();
+  for(let d=1;d<=days;d++){
+    const ds=`${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const hasLog=logs[ds]&&logs[ds].length>0;
+    const cls=['cal-day',hasLog?'has-log':'',ds===t?'today':'',ds===selectedDate?'selected':''].filter(Boolean).join(' ');
+    html+=`<div class="${cls}" onclick="selectDate('${ds}')">${d}<span class="cal-dot"></span></div>`;
+  }
+  const total=first+days,pad=total%7===0?0:7-(total%7);
+  for(let i=1;i<=pad;i++)html+=`<div class="cal-day other-month">${i}</div>`;
+  document.getElementById('calGrid').innerHTML=html;
+}
+
+function changeMonth(dir){calMonth+=dir;if(calMonth>11){calMonth=0;calYear++;}if(calMonth<0){calMonth=11;calYear--;}renderCalendar()}
+
+function selectDate(ds){selectedDate=ds;renderCalendar();showFlowStep0(ds)}
+
+function updateStats(){
+  const logs=getLogs(),keys=Object.keys(logs).filter(k=>logs[k]&&logs[k].length>0);
+  document.getElementById('statTotal').textContent=keys.length;
+  const now=new Date(),ym=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  document.getElementById('statMonth').textContent=keys.filter(k=>k.startsWith(ym)).length;
+  let streak=0,d=new Date();
+  while(true){const s=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;if(logs[s]&&logs[s].length>0){streak++;d.setDate(d.getDate()-1);}else break;}
+  document.getElementById('statStreak').textContent=streak;
+}
+
+// ══════════════════════════════════════
+//  FLOW STEPS
+// ══════════════════════════════════════
+// State
+let flowState = { date:'', partKey:'', exId:'', weight:'', reps:'', sets:0, timerSec:120 };
+let flowTimerSec=120,flowRemaining=120,flowRunning=false,flowIv=null;
+
+function fmtDate(ds){if(!ds)return'';const[y,m,d]=ds.split('-');return`${y}年${parseInt(m)}月${parseInt(d)}日`}
+
+function stepIndicator(current){
+  const steps=[{n:1,label:'部位'},{n:2,label:'種目'},{n:3,label:'重量'},{n:4,label:'タイマー'}];
+  return `<div class="step-indicator">`+steps.map((s,i)=>{
+    const state=s.n<current?'done':s.n===current?'active':'';
+    const icon=s.n<current?'✓':s.n;
+    const arrow=i<steps.length-1?`<span class="step-arrow">›</span>`:'';
+    return `<div class="step-dot ${state}"><span class="dot">${icon}</span>${s.label}</div>${arrow}`;
+  }).join('')+`</div>`;
+}
+
+// STEP 0: show date panel with logs + add button
+function showFlowStep0(ds){
+  flowState={date:ds,partKey:'',exId:'',weight:'',reps:'',sets:0,timerSec:120};
+  const logs=getLogs();
+  const entries=logs[ds]||[];
+  const isToday=ds===todayStr();
+  const isPast=ds<todayStr();
+
+  let entryHtml='';
+  if(entries.length===0){
+    entryHtml=`<div class="log-empty"><div style="font-size:1.8rem;margin-bottom:.5rem">🏋️</div><p>この日のトレーニングはまだありません</p></div>`;
+  } else {
+    entryHtml=`<div class="log-list">`+entries.map((e,i)=>`
+      <div class="log-entry">
+        <button class="log-entry-del" onclick="deleteEntry('${ds}',${i})">✕</button>
+        <div class="log-entry-name">${e.name}</div>
+        <div class="log-entry-meta">
+          ${e.sets?`<span>🔢 ${e.sets}セット</span>`:''}
+          ${e.reps?`<span>↕ ${e.reps}rep</span>`:''}
+          ${e.weight?`<span>⚖️ ${e.weight}kg</span>`:''}
+        </div>
+      </div>`).join('')+`</div>`;
+  }
+
+  const backfill=isPast?`<div class="backfill-note show">📝 過去の日付です。後から記録を追加できます。</div>`:'';
+
+  document.getElementById('flowPanel').innerHTML=`
+    <div class="flow-date-title">${fmtDate(ds)}</div>
+    ${backfill}
+    ${entryHtml}
+    <button class="add-log-btn" onclick="showFlowStep1()">＋ トレーニングを追加</button>
+  `;
+}
+
+// STEP 1: choose body part
+function showFlowStep1(){
+  const partButtons=PARTS.map(p=>`
+    <button class="part-btn ${flowState.partKey===p.key?'active':''}" onclick="selectPart('${p.key}')">
+      <span class="part-icon">${p.icon}</span>${p.label}
+    </button>`).join('');
+
+  document.getElementById('flowPanel').innerHTML=`
+    <div class="flow-date-title">${fmtDate(flowState.date)}</div>
+    ${stepIndicator(1)}
+    <div class="step-content">
+      <div class="step-label">STEP 1 — 部位を選択</div>
+      <div class="part-grid">${partButtons}</div>
+      <div class="step-nav">
+        <button class="btn-back" onclick="showFlowStep0('${flowState.date}')">← 戻る</button>
+        <button class="btn-next" id="nextStep1" onclick="showFlowStep2()" ${flowState.partKey?'':'disabled'}>次へ →</button>
+      </div>
+    </div>`;
+}
+
+function selectPart(key){
+  flowState.partKey=key;flowState.exId='';
+  showFlowStep1();
+}
+
+// STEP 2: choose exercise (filtered by part) + muscle map
+function showFlowStep2(){
+  if(!flowState.partKey)return;
+  const filtered=EXERCISES.filter(e=>e.parts.includes(flowState.partKey));
+  const exItems=filtered.map(e=>`
+    <div class="ex-item ${flowState.exId===e.id?'active':''}" onclick="selectEx('${e.id}')">
+      <span>${e.name}</span>
+      <span class="ex-item-interval">${e.interval}</span>
+    </div>`).join('');
+
+  const selectedEx=flowState.exId?EXERCISES.find(e=>e.id===flowState.exId):null;
+  const mapHtml=selectedEx?`
+    <div class="inline-muscle-map">
+      <div class="inline-muscle-map-inner">
+        ${buildMuscleSVG(selectedEx.svgHighlight,selectedEx.svgSecondary)}
+        <div class="inline-muscle-info">
+          <div class="muscle-info-name">${selectedEx.name}</div>
+          <ul class="muscle-info-list muscle-info-primary">
+            ${selectedEx.primary.map(m=>`<li class="primary">${m}（メイン）</li>`).join('')}
+            ${selectedEx.secondary.map(m=>`<li>${m}（サポート）</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    </div>`:'<div style="font-size:.78rem;color:var(--muted);margin-top:.7rem;padding:.6rem;background:var(--surface2);border-radius:8px">種目を選ぶと筋肉図が表示されます</div>';
+
+  document.getElementById('flowPanel').innerHTML=`
+    <div class="flow-date-title">${fmtDate(flowState.date)}</div>
+    ${stepIndicator(2)}
+    <div class="step-content">
+      <div class="step-label">STEP 2 — 種目を選択</div>
+      <div class="ex-list">${exItems}</div>
+      ${mapHtml}
+      <div class="step-nav">
+        <button class="btn-back" onclick="showFlowStep1()">← 戻る</button>
+        <button class="btn-next" ${flowState.exId?'':'disabled'} onclick="showFlowStep3()">次へ →</button>
+      </div>
+    </div>`;
+}
+
+function selectEx(id){
+  flowState.exId=id;
+  const ex=EXERCISES.find(e=>e.id===id);
+  if(ex)flowState.timerSec=ex.sec;
+  showFlowStep2();
+}
+
+// STEP 3: weight + reps
+function showFlowStep3(){
+  if(!flowState.exId)return;
+  const presets=['20','40','60','80','100','120'];
+  document.getElementById('flowPanel').innerHTML=`
+    <div class="flow-date-title">${fmtDate(flowState.date)}</div>
+    ${stepIndicator(3)}
+    <div class="step-content">
+      <div class="step-label">STEP 3 — 重量・レップ数を入力</div>
+      <div style="font-weight:700;font-size:1rem;margin-bottom:.8rem">${EXERCISES.find(e=>e.id===flowState.exId)?.name}</div>
+      <div class="weight-input-wrap">
+        <input class="weight-input" id="weightInput" type="number" min="0" max="999" step="2.5" value="${flowState.weight||''}" placeholder="0">
+        <span class="weight-unit">kg</span>
+      </div>
+      <div class="weight-presets">${presets.map(p=>`<button class="weight-preset" onclick="setWeight('${p}')">${p}kg</button>`).join('')}</div>
+      <div class="reps-row">
+        <input class="reps-input" id="repsInput" type="number" min="1" max="100" value="${flowState.reps||''}" placeholder="10">
+        <span class="reps-label">rep</span>
+      </div>
+      <div class="step-nav">
+        <button class="btn-back" onclick="showFlowStep2()">← 戻る</button>
+        <button class="btn-next" onclick="goStep4()">次へ →</button>
+      </div>
+    </div>`;
+}
+
+function setWeight(v){document.getElementById('weightInput').value=v}
+
+function goStep4(){
+  flowState.weight=document.getElementById('weightInput').value||'';
+  flowState.reps=document.getElementById('repsInput').value||'';
+  showFlowStep4();
+}
+
+// STEP 4: timer + set counter
+function showFlowStep4(){
+  const ex=EXERCISES.find(e=>e.id===flowState.exId);
+  flowTimerSec=flowState.timerSec;
+  flowRemaining=flowTimerSec;
+  flowRunning=false;
+  clearInterval(flowIv);
+
+  document.getElementById('flowPanel').innerHTML=`
+    <div class="flow-date-title">${fmtDate(flowState.date)}</div>
+    ${stepIndicator(4)}
+    <div class="step-content">
+      <div class="step-label">STEP 4 — タイマー & セットカウント</div>
+      <div style="font-weight:700;font-size:.95rem;margin-bottom:.2rem">${ex?.name}</div>
+      <div style="font-size:.78rem;color:var(--muted);margin-bottom:.9rem">
+        ${flowState.weight?`⚖️ ${flowState.weight}kg`:''}
+        ${flowState.reps?` ↕ ${flowState.reps}rep`:''}
+        &nbsp;推奨: ${ex?.interval}
+      </div>
+      <div class="flow-timer-display" id="flowTimerDisplay">${fmtTime(flowTimerSec)}</div>
+      <div class="flow-preset-row">
+        <button class="preset-btn ${flowTimerSec===30?'sel':''}" onclick="setFlowTimer(30)">30秒</button>
+        <button class="preset-btn ${flowTimerSec===60?'sel':''}" onclick="setFlowTimer(60)">1分</button>
+        <button class="preset-btn ${flowTimerSec===90?'sel':''}" onclick="setFlowTimer(90)">1.5分</button>
+        <button class="preset-btn ${flowTimerSec===120?'sel':''}" onclick="setFlowTimer(120)">2分</button>
+        <button class="preset-btn ${flowTimerSec===180?'sel':''}" onclick="setFlowTimer(180)">3分</button>
+        <button class="preset-btn ${flowTimerSec===300?'sel':''}" onclick="setFlowTimer(300)">5分</button>
+      </div>
+      <div class="flow-timer-btn-row">
+        <button class="btn btn-primary" id="flowStartBtn" onclick="toggleFlowTimer()">▶ スタート</button>
+        <button class="btn btn-ghost" onclick="resetFlowTimer()">リセット</button>
+      </div>
+      <div class="flow-sets-display">
+        <div class="flow-sets-num" id="flowSetsNum">${flowState.sets}</div>
+        <div class="flow-sets-sub">SETS COMPLETED</div>
+        <div class="flow-sets-btns">
+          <button class="flow-set-btn flow-set-minus" onclick="changeFlowSets(-1)">−</button>
+          <button class="flow-set-btn flow-set-plus" onclick="changeFlowSets(1)">＋</button>
+        </div>
+        <div class="flow-auto-note" id="flowAutoNote"></div>
+      </div>
+      <div class="step-nav" style="margin-top:1.2rem">
+        <button class="btn-back" onclick="showFlowStep3()">← 戻る</button>
+        <button class="btn-save" onclick="saveFlowEntry()">💾 記録を保存</button>
+      </div>
+    </div>`;
+}
+
+function fmtTime(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+
+function setFlowTimer(sec){
+  clearInterval(flowIv);flowRunning=false;
+  flowTimerSec=sec;flowRemaining=sec;flowState.timerSec=sec;
+  document.getElementById('flowTimerDisplay').textContent=fmtTime(sec);
+  document.getElementById('flowTimerDisplay').className='flow-timer-display';
+  document.getElementById('flowStartBtn').textContent='▶ スタート';
+  document.querySelectorAll('.flow-preset-row .preset-btn').forEach(b=>b.classList.remove('sel'));
+  event.target.classList.add('sel');
+}
+
+function toggleFlowTimer(){
+  if(flowRunning){
+    clearInterval(flowIv);flowRunning=false;
+    document.getElementById('flowStartBtn').textContent='▶ スタート';
+    document.getElementById('flowTimerDisplay').className='flow-timer-display';
+  } else {
+    if(flowRemaining<=0)flowRemaining=flowTimerSec;
+    flowRunning=true;
+    document.getElementById('flowStartBtn').textContent='⏸ 一時停止';
+    document.getElementById('flowTimerDisplay').className='flow-timer-display running';
+    flowIv=setInterval(()=>{
+      flowRemaining--;
+      document.getElementById('flowTimerDisplay').textContent=fmtTime(flowRemaining);
+      if(flowRemaining<=0){
+        clearInterval(flowIv);flowRunning=false;
+        document.getElementById('flowTimerDisplay').className='flow-timer-display done';
+        document.getElementById('flowTimerDisplay').textContent='GO!';
+        document.getElementById('flowStartBtn').textContent='▶ スタート';
+        // AUTO COUNT SET
+        flowState.sets++;
+        document.getElementById('flowSetsNum').textContent=flowState.sets;
+        document.getElementById('flowAutoNote').textContent=`✅ セット ${flowState.sets} 自動カウント！`;
+        setTimeout(()=>{
+          flowRemaining=flowTimerSec;
+          document.getElementById('flowTimerDisplay').textContent=fmtTime(flowTimerSec);
+          document.getElementById('flowTimerDisplay').className='flow-timer-display';
+        },2000);
+      }
+    },1000);
+  }
+}
+
+function resetFlowTimer(){
+  clearInterval(flowIv);flowRunning=false;flowRemaining=flowTimerSec;
+  document.getElementById('flowTimerDisplay').textContent=fmtTime(flowTimerSec);
+  document.getElementById('flowTimerDisplay').className='flow-timer-display';
+  document.getElementById('flowStartBtn').textContent='▶ スタート';
+}
+
+function changeFlowSets(d){
+  flowState.sets=Math.max(0,flowState.sets+d);
+  document.getElementById('flowSetsNum').textContent=flowState.sets;
+  document.getElementById('flowAutoNote').textContent='';
+}
+
+function saveFlowEntry(){
+  const ex=EXERCISES.find(e=>e.id===flowState.exId);
+  const entry={
+    name:ex?.name||'不明',
+    partKey:flowState.partKey,
+    sets:flowState.sets||0,
+    reps:flowState.reps||'',
+    weight:flowState.weight||'',
+  };
+  const logs=getLogs();
+  if(!logs[flowState.date])logs[flowState.date]=[];
+  logs[flowState.date].push(entry);
+  saveLogs(logs);
+  clearInterval(flowIv);flowRunning=false;
+  renderCalendar();updateStats();
+  showFlowStep0(flowState.date);
+}
+
+function deleteEntry(ds,idx){
+  const logs=getLogs();
+  if(logs[ds]){logs[ds].splice(idx,1);if(!logs[ds].length)delete logs[ds];saveLogs(logs);}
+  renderCalendar();updateStats();showFlowStep0(ds);
+}
+
+function goCalendarAndLog(exId){
+  const ds=todayStr();
+  const n=new Date();calYear=n.getFullYear();calMonth=n.getMonth();
+  selectedDate=ds;
+  showPage('calendar',document.querySelectorAll('.main-tab')[4]);
+  flowState={date:ds,partKey:'',exId:exId,weight:'',reps:'',sets:0,timerSec:120};
+  const ex=EXERCISES.find(e=>e.id===exId);
+  if(ex){flowState.partKey=ex.parts[0];flowState.timerSec=ex.sec;}
+  showFlowStep3();
+}
+
+// ══════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════
+renderIntervalGrids();
+doSearch();
+updateDisplay();
+const _n=new Date();calYear=_n.getFullYear();calMonth=_n.getMonth();
+</script>
+</body>
+</html>
